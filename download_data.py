@@ -29,7 +29,7 @@ def download():
 def load_images(filepath):
     with gzip.open(filepath, "rb") as f:
         # First 16 bytes are metadata: magic number, count, rows, cols
-        magic = int.from_bytes(f.read(4), "big")
+        _ = int.from_bytes(f.read(4), "big")
         count = int.from_bytes(f.read(4), "big")
         rows = int.from_bytes(f.read(4), "big")
         cols = int.from_bytes(f.read(4), "big")

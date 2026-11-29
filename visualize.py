@@ -1,13 +1,10 @@
 import matplotlib.pyplot as plt
 from download_data import load_images, load_labels, DATA_DIRECTORY, FILES
-import numpy as np
 import os
 
 
 train_images = load_images(os.path.join(DATA_DIRECTORY, FILES["train_images"]))
 train_labels = load_labels(os.path.join(DATA_DIRECTORY, FILES["train_labels"]))
-# test_images = load_images(os.path.join(DATA_DIRECTORY, FILES["test_images"]))
-# test_labels = load_labels(os.path.join(DATA_DIRECTORY, FILES["test_labels"]))
 
 plt.figure(figsize=(10, 10))
 

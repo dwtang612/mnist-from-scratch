@@ -12,3 +12,8 @@ dependencies = [
     "numpy>=2.5.4",
 ]
 package = false
+
+[dependency-groups]
+dev = [
+    "ruff>=0.17.3",
+]
