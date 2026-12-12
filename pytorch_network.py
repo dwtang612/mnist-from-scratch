@@ -2,6 +2,7 @@ import os
 
 import torch
 import torch.nn as nn
+from torch.utils.data import DataLoader, TensorDataset
 
 from download_data import DATA_DIRECTORY, FILES, load_images, load_labels
 
@@ -20,6 +21,11 @@ train_labels = torch.tensor(train_labels, dtype=torch.long)
 test_images = torch.tensor(test_images, dtype=torch.float32)
 test_labels = torch.tensor(test_labels, dtype=torch.long)
 
+train_dataset = TensorDataset(
+    train_images, train_labels
+)  # pairs each image with its label
+train_loader = DataLoader(train_dataset, batch_size=64, shuffle=True)
+
 # print(train_images.shape, train_labels.shape)
 model = nn.Sequential(
     nn.Linear(784, 128),  # layer 1: weights1 + bias1
@@ -34,16 +40,16 @@ epochs = 10
 
 for epoch in range(epochs):
     total_loss = 0
-    for i in range(len(train_images)):
-        output = model(train_images[i])  # forward pass
-        loss = loss_fn(output, train_labels[i])  # how wrong was it?
+    for images, labels in train_loader:
+        output = model(images)
+        loss = loss_fn(output, labels)
 
-        optimizer.zero_grad()  # clear old gradients
-        loss.backward()  # backprop: compute all gradients
-        optimizer.step()  # update all weights and biases
+        optimizer.zero_grad()
+        loss.backward()
+        optimizer.step()
 
         total_loss += loss.item()
-    avg_loss = total_loss / len(train_images)
+    avg_loss = total_loss / len(train_loader)
     print(f"Epoch {epoch + 1}, Average Loss: {avg_loss:.4f}")
 
 
