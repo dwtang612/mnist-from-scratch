@@ -16,4 +16,5 @@ for i in range(25):
     plt.axis("off")  # hide the pixel coordinates
 
 plt.tight_layout()
+plt.savefig("digits.png", bbox_inches="tight")
 plt.show()
