@@ -34,7 +34,7 @@ model = nn.Sequential(
 )
 
 loss_fn = nn.CrossEntropyLoss()
-optimizer = torch.optim.SGD(model.parameters(), lr=0.1)
+optimizer = torch.optim.SGD(model.parameters(), lr=1.0)
 
 epochs = 10
 
